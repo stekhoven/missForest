@@ -127,16 +127,10 @@ missForest <- function(xmis,
     }
     if (is.factor(xmis[[t.co]])) {
       varType[t.co] <- 'factor'
-      max.level <- max(table(ximp[[t.co]]))
-      class.assign <- sample(names(which(max.level == summary(ximp[[t.co]]))), 1)
-      if (class.assign != "NA's") {
-        ximp[is.na(xmis[[t.co]]), t.co] <- class.assign
-      } else {
-        while (class.assign == "NA's") {
-          class.assign <- sample(names(which(max.level == summary(ximp[[t.co]]))), 1)
-        }
-        ximp[is.na(xmis[[t.co]]), t.co] <- class.assign
-      }
+      tab <- table(ximp[[t.co]])
+      max.level <- max(tab)
+      class.assign <- sample(names(which(tab == max.level)), 1)
+      ximp[is.na(xmis[[t.co]]), t.co] <- class.assign
       next()
     }
     stop(sprintf(
